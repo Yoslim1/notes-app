@@ -23,16 +23,16 @@ android {
         release {
             def ksBase64 = System.getenv("RELEASE_KEYSTORE_BASE64")
             def ksPassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
-            def keyPassword = System.getenv("RELEASE_KEY_PASSWORD") ?: ksPassword
+            def keyPass = System.getenv("RELEASE_KEY_PASSWORD") ?: ksPassword
             def ksAlias = System.getenv("RELEASE_KEY_ALIAS")
-            if (ksBase64 && ksPassword && keyPassword && ksAlias) {
+            if (ksBase64 && ksPassword && keyPass && ksAlias) {
                 def keystoreFile = file("release.keystore")
                 def decoder = java.util.Base64.getDecoder()
                 new File(keystoreFile.absolutePath).bytes = decoder.decode(ksBase64)
                 storeFile keystoreFile
                 storePassword ksPassword
                 keyAlias ksAlias
-                keyPassword keyPassword
+                keyPassword keyPass
             }
         }
     }
