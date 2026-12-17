@@ -97,6 +97,19 @@ public final class LocalJsonStorage {
         return replaced;
     }
 
+    /** Returns a complete JSON snapshot for user-initiated backup export. */
+    public String exportJson() {
+        return serializeNotes(readAll());
+    }
+
+    /** Parses a backup snapshot without changing the current file. */
+    public List<Note> parseJson(String json) throws Json.JsonParseException {
+        if (json == null || json.trim().isEmpty()) {
+            throw new Json.JsonParseException("backup is empty");
+        }
+        return parseNotes(json.trim());
+    }
+
     private void preserveUnreadableFile() {
         File backup = new File(directory, CORRUPT_FILE_PREFIX + System.currentTimeMillis());
         if (targetFile.renameTo(backup)) {

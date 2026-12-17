@@ -17,6 +17,9 @@ import com.example.notely.data.UpdateChecker;
 import com.example.notely.data.UpdateInfo;
 import com.example.notely.model.Note;
 
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 /**
@@ -27,6 +30,8 @@ import java.util.List;
  * the change up when they resume via {@link BaseActivity}.
  */
 public final class SettingsActivity extends BaseActivity {
+
+    private static final int REQUEST_IMPORT_BACKUP = 4101;
 
     private AppSettings settings;
     private UpdateChecker updateChecker;
@@ -53,6 +58,7 @@ public final class SettingsActivity extends BaseActivity {
         initLanguage();
         initTheme();
         initTrash();
+        initBackup();
 
         TextView aboutVersion = findViewById(R.id.about_version);
         aboutVersion.setText(getString(R.string.about_version, versionName()));
@@ -61,6 +67,81 @@ public final class SettingsActivity extends BaseActivity {
             @Override
             public void onClick(View v) {
                 checkForUpdates();
+            }
+        });
+    }
+
+    private void initBackup() {
+        findViewById(R.id.settings_export_backup).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                repository.exportJson(new ResultCallback<String>() {
+                    @Override
+                    public void onResult(String json) {
+                        if (isFinishing() || isDestroyed()) {
+                            return;
+                        }
+                        Intent share = new Intent(Intent.ACTION_SEND);
+                        share.setType("application/json");
+                        share.putExtra(Intent.EXTRA_SUBJECT, "Notely backup");
+                        share.putExtra(Intent.EXTRA_TEXT, json);
+                        startActivity(Intent.createChooser(share,
+                                getString(R.string.settings_export_backup)));
+                        Toast.makeText(SettingsActivity.this, R.string.backup_exported,
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
+        });
+        findViewById(R.id.settings_import_backup).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent open = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                open.setType("application/json");
+                open.addCategory(Intent.CATEGORY_OPENABLE);
+                startActivityForResult(open, REQUEST_IMPORT_BACKUP);
+            }
+        });
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQUEST_IMPORT_BACKUP || resultCode != RESULT_OK
+                || data == null || data.getData() == null) {
+            return;
+        }
+        try {
+            InputStream input = getContentResolver().openInputStream(data.getData());
+            if (input == null) {
+                throw new Exception("empty stream");
+            }
+            try {
+                ByteArrayOutputStream output = new ByteArrayOutputStream();
+                byte[] buffer = new byte[8192];
+                int read;
+                while ((read = input.read(buffer)) != -1) {
+                    output.write(buffer, 0, read);
+                }
+                importBackup(new String(output.toByteArray(), StandardCharsets.UTF_8));
+            } finally {
+                input.close();
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.backup_import_failed, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void importBackup(String json) {
+        repository.importJson(json, new ResultCallback<Boolean>() {
+            @Override
+            public void onResult(Boolean success) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                Toast.makeText(SettingsActivity.this,
+                        success ? R.string.backup_imported : R.string.backup_import_failed,
+                        Toast.LENGTH_SHORT).show();
             }
         });
     }

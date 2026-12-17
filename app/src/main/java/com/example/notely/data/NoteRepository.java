@@ -8,7 +8,9 @@ import com.example.notely.model.NoteColors;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Locale;
 import java.util.function.Supplier;
 
@@ -140,6 +142,30 @@ public final class NoteRepository {
             @Override
             public Boolean get() {
                 return deleteNoteSync(id);
+            }
+        }, callback);
+    }
+
+    /** Exports the current note state as a JSON backup on the disk worker. */
+    public void exportJson(ResultCallback<String> callback) {
+        runOffMain(new Supplier<String>() {
+            @Override
+            public String get() {
+                return storage.exportJson();
+            }
+        }, callback);
+    }
+
+    /**
+     * Imports a JSON backup by merging it with current notes. Existing notes are
+     * replaced only when the imported version is newer, so importing cannot
+     * silently erase newer local edits.
+     */
+    public void importJson(String json, ResultCallback<Boolean> callback) {
+        runOffMain(new Supplier<Boolean>() {
+            @Override
+            public Boolean get() {
+                return importJsonSync(json);
             }
         }, callback);
     }
@@ -364,6 +390,26 @@ public final class NoteRepository {
             return true;
         }
         return storage.writeAll(notes);
+    }
+
+    boolean importJsonSync(String json) {
+        final List<Note> imported;
+        try {
+            imported = storage.parseJson(json);
+        } catch (Json.JsonParseException e) {
+            return false;
+        }
+        Map<String, Note> merged = new LinkedHashMap<String, Note>();
+        for (Note note : storage.readAll()) {
+            merged.put(note.id, note);
+        }
+        for (Note note : imported) {
+            Note existing = merged.get(note.id);
+            if (existing == null || note.updatedAt >= existing.updatedAt) {
+                merged.put(note.id, note);
+            }
+        }
+        return storage.writeAll(new ArrayList<Note>(merged.values()));
     }
 
     // ------------------------------------------------------------------

@@ -76,6 +76,12 @@
     <string name="settings_theme_system">إعدادات النظام</string>
     <string name="settings_theme_light">فاتح</string>
     <string name="settings_theme_dark">داكن</string>
+    <string name="settings_backup">النسخ الاحتياطي</string>
+    <string name="settings_export_backup">تصدير نسخة احتياطية</string>
+    <string name="settings_import_backup">استيراد نسخة احتياطية</string>
+    <string name="backup_exported">النسخة الاحتياطية جاهزة للمشاركة</string>
+    <string name="backup_imported">تم استيراد النسخة الاحتياطية بنجاح</string>
+    <string name="backup_import_failed">تعذّر استيراد هذه النسخة الاحتياطية</string>
     <string name="settings_updates">التحديثات</string>
     <string name="settings_check_for_updates">التحقق من التحديثات</string>
 

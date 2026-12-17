@@ -76,6 +76,12 @@
     <string name="settings_theme_system">System default</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
+    <string name="settings_backup">Backup</string>
+    <string name="settings_export_backup">Export backup</string>
+    <string name="settings_import_backup">Import backup</string>
+    <string name="backup_exported">Backup is ready to share</string>
+    <string name="backup_imported">Backup imported successfully</string>
+    <string name="backup_import_failed">Could not import this backup</string>
     <string name="settings_updates">Updates</string>
     <string name="settings_check_for_updates">Check for updates</string>
 

@@ -28,7 +28,7 @@ import java.nio.charset.StandardCharsets;
  *
  * Version discovery comes from the Gradle-configured versionName at runtime,
  * never from a hardcoded string. Only HTTPS is used, against the GitHub
- * Releases API host for dalelalmuslim/notes-app.
+ * Releases API host for Yoslim1/notes-app.
  */
 public final class UpdateChecker {
 
@@ -39,7 +39,7 @@ public final class UpdateChecker {
     private static final int TIMEOUT_MS = 5000;
     private static final String API_HOST = "api.github.com";
     private static final String API_URL =
-            "https://api.github.com/repos/dalelalmuslim/notes-app/releases/latest";
+            "https://api.github.com/repos/Yoslim1/notes-app/releases/latest";
     private static final int MAX_RESPONSE_BYTES = 1024 * 1024; // 1 MB
 
     private final Context context;

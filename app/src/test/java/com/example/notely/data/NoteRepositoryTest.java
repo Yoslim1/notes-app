@@ -206,4 +206,30 @@ public class NoteRepositoryTest {
         assertEquals("v2", latest.content);
         assertEquals(1, repository.getNotesSync().size());
     }
+
+    @Test
+    public void backupExportAndImport_mergesAndKeepsNewerLocalVersion() {
+        NoteRepository repository = repo();
+        Note local = new Note("same", "local", "newer", 1L, 20L);
+        assertTrue(new LocalJsonStorage(tmp.getRoot()).writeAll(Arrays.asList(local)));
+
+        String backup = "[{\"id\":\"same\",\"title\":\"backup\","
+                + "\"content\":\"older\",\"createdAt\":1,\"updatedAt\":10},"
+                + "{\"id\":\"imported\",\"title\":\"Imported\","
+                + "\"content\":\"body\",\"createdAt\":2,\"updatedAt\":30}]";
+        assertTrue(repository.importJsonSync(backup));
+        assertEquals("newer", repository.getNoteByIdSync("same").content);
+        assertEquals("body", repository.getNoteByIdSync("imported").content);
+        assertEquals(2, repository.getNotesSync().size());
+        assertTrue(new LocalJsonStorage(tmp.getRoot()).exportJson().contains("imported"));
+    }
+
+    @Test
+    public void backupImport_invalidJsonDoesNotChangeNotes() {
+        NoteRepository repository = repo();
+        Note local = repository.createNoteSync("local", "body");
+        assertFalse(repository.importJsonSync("not-json"));
+        assertEquals(local, repository.getNoteByIdSync(local.id));
+    }
+
 }

@@ -15,10 +15,10 @@ public class GithubReleasesParserTest {
     private static final String VALID_JSON =
             "{\"tag_name\":\"v1.1.0\","
                     + "\"body\":\"Fixes\\nand improvements\","
-                    + "\"html_url\":\"https://github.com/dalelalmuslim/notes-app/releases/tag/v1.1.0\","
+                    + "\"html_url\":\"https://github.com/Yoslim1/notes-app/releases/tag/v1.1.0\","
                     + "\"assets\":[{"
                     + "\"name\":\"app-debug.apk\","
-                    + "\"browser_download_url\":\"https://github.com/dalelalmuslim/notes-app/releases/download/v1.1.0/app-debug.apk\""
+                    + "\"browser_download_url\":\"https://github.com/Yoslim1/notes-app/releases/download/v1.1.0/app-debug.apk\""
                     + "}]}";
 
     @Test
@@ -29,7 +29,7 @@ public class GithubReleasesParserTest {
         assertEquals("1.1.0", info.latestVersion.toString());
         assertEquals("v1.1.0", info.tagName);
         assertEquals("Fixes\nand improvements", info.releaseNotes);
-        assertEquals("https://github.com/dalelalmuslim/notes-app/releases/tag/v1.1.0", info.updateUrl);
+        assertEquals("https://github.com/Yoslim1/notes-app/releases/tag/v1.1.0", info.updateUrl);
         assertTrue(info.apkUrl.endsWith(".apk"));
     }
 
@@ -69,7 +69,7 @@ public class GithubReleasesParserTest {
     @Test
     public void prereleaseStyleTag_isRejectedAsInvalidVersion() {
         String json = "{\"tag_name\":\"v1.1.0-beta\","
-                + "\"html_url\":\"https://github.com/dalelalmuslim/notes-app\"}";
+                + "\"html_url\":\"https://github.com/Yoslim1/notes-app\"}";
         assertNull(GithubReleasesParser.parse(json, AppVersion.parse("1.0.0")));
     }
 
@@ -98,12 +98,12 @@ public class GithubReleasesParserTest {
     @Test
     public void unsafeApkAsset_isRejectedButSafeUpdatePageStillShown() {
         String json = "{\"tag_name\":\"v2.0.0\","
-                + "\"html_url\":\"https://github.com/dalelalmuslim/notes-app/releases/tag/v2.0.0\","
+                + "\"html_url\":\"https://github.com/Yoslim1/notes-app/releases/tag/v2.0.0\","
                 + "\"assets\":[{\"name\":\"x.apk\",\"browser_download_url\":\"http://evil.com/x.apk\"}]}";
         UpdateInfo info = GithubReleasesParser.parse(json, AppVersion.parse("1.0.0"));
         assertNotNull(info);
         assertNull(info.apkUrl);
-        assertEquals("https://github.com/dalelalmuslim/notes-app/releases/tag/v2.0.0", info.updateUrl);
+        assertEquals("https://github.com/Yoslim1/notes-app/releases/tag/v2.0.0", info.updateUrl);
         assertTrue(info.available);
     }
 
