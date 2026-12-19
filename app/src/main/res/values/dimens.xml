@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notely spacing rhythm: 4/8dp increments, shared across screens. -->
+    <dimen name="notely_space_4">4dp</dimen>
+    <dimen name="notely_space_8">8dp</dimen>
+    <dimen name="notely_space_12">12dp</dimen>
+    <dimen name="notely_space_16">16dp</dimen>
+    <dimen name="notely_space_20">20dp</dimen>
+    <dimen name="notely_space_24">24dp</dimen>
+    <dimen name="notely_space_32">32dp</dimen>
+    <dimen name="notely_corner_card">16dp</dimen>
+    <dimen name="notely_corner_control">12dp</dimen>
+    <dimen name="notely_touch_target">48dp</dimen>
+    <dimen name="notely_icon">24dp</dimen>
+    <dimen name="notely_fab">56dp</dimen>
+</resources>

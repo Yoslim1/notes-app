@@ -5,10 +5,10 @@
     android:background="?attr/notelyWindowBackground"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="8dp"
-    android:paddingEnd="8dp"
-    android:paddingTop="4dp"
-    android:paddingBottom="4dp">
+    android:paddingStart="@dimen/notely_space_8"
+    android:paddingEnd="@dimen/notely_space_8"
+    android:paddingTop="@dimen/notely_space_8"
+    android:paddingBottom="@dimen/notely_space_8">
 
     <ImageButton
         android:id="@+id/header_back"

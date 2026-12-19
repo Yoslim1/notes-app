@@ -17,10 +17,10 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:paddingTop="4dp"
-            android:paddingBottom="24dp" />
+            android:paddingStart="@dimen/notely_space_12"
+            android:paddingEnd="@dimen/notely_space_12"
+            android:paddingTop="@dimen/notely_space_4"
+            android:paddingBottom="@dimen/notely_space_24" />
 
         <LinearLayout
             android:id="@+id/trash_empty_state"

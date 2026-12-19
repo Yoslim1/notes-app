@@ -8,10 +8,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:paddingTop="8dp"
-        android:paddingBottom="24dp">
+        android:paddingStart="@dimen/notely_space_20"
+        android:paddingEnd="@dimen/notely_space_20"
+        android:paddingTop="@dimen/notely_space_8"
+        android:paddingBottom="@dimen/notely_space_24">
 
         <include layout="@layout/view_header" />
 
